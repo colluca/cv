@@ -1,10 +1,10 @@
 // Imports
-#import "@preview/brilliant-cv:2.0.1": cv
-#let metadata = toml("./metadata.toml")
-#let importModules(modules, lang: metadata.language) = {
+#import "../third_party/brilliant-cv/src/lib.typ": cv
+#let metadata = toml("./profile_en/metadata.toml")
+#let importModules(modules) = {
   for module in modules {
     include {
-      "modules_" + lang + "/" + module + ".typ"
+      "profile_en/" + module + ".typ"
     }
   }
 }
@@ -12,13 +12,14 @@
 
 #show: cv.with(
   metadata,
-  profilePhoto: image("../fig/avatar.png")
+  profile-photo: image("../fig/photo.png"),
 )
 #importModules((
   "education",
   "professional",
-  "projects",
-  "certificates",
-  "publications",
-  "skills",
+  // "projects",
+  // "certificates",
+  "selected-publications",
+  // "skills",
+  "other-publications",
 ))

@@ -1,0 +1,70 @@
+# Italic tagline displayed below name and contact info
+# header_quote = "Experienced Data Analyst looking for a full time job starting from now"
+
+# Text shown in the left side of the footer on CV pages
+cv_footer = "Curriculum vitae"
+
+# Text shown in the left side of the footer on cover letter pages
+letter_footer = "Cover letter"
+
+[layout]
+    # Optional values: skyblue, red, nephritis, concrete, darknight
+    # You can also use a custom color by hex code i.e. "#1E90FF"
+    awesome_color = "skyblue"
+
+    # Skips are for controlling the spacing between sections and entries
+    before_section_skip = "1pt"
+    before_entry_skip = "1pt"
+    before_entry_description_skip = "1pt"
+
+    paper_size = "a4"
+
+    [layout.fonts]
+        regular_fonts = ["Source Sans 3"]
+        header_font = "Roboto"
+
+    [layout.header]
+        # Optional values: left, center, right
+        header_align = "left"
+
+        # Decide if you want to display profile photo or not
+        display_profile_photo = true
+
+    [layout.entry]
+        # Decide if you want to put your company in bold or your position in bold
+        display_entry_society_first = true
+
+        # Decide if you want to display organisation logo or not
+        display_logo = true
+
+    [layout.section]
+        # Render the whole section title in one color, no first-N-letters highlight
+        title_highlight = "none"
+
+    [layout.footer]
+        display_page_counter = false
+        display_footer = true
+
+[personal]
+    first_name = "Luca"
+    last_name = "Colagrande"
+
+    # The order of this section will affect how the entries are displayed
+    # The custom value is for any additional information you want to add, name it descriptively as custom-<name>
+    [personal.info]
+        github = "colluca"
+        # phone = "+39 375 687 1945"
+        email = "colluca@iis.ee.ethz.ch"
+        orcid = "0000-0002-7986-1975"
+        # homepage = "jd.me.org"
+        # researchgate = "John-Doe"
+        # extraInfo = "I am a cool kid"
+        [personal.info.custom-linkedin]
+            awesomeIcon = "linkedin"
+            text = ""
+            link = "https://www.linkedin.com/in/luca-colagrande-554394118/"
+        [personal.info.custom-scholar]
+            # image = "" # Example: image("./path/to/image.png")
+            awesomeIcon = "google-scholar"
+            text = ""
+            link = "https://scholar.google.com/citations?user=1rKvKZAAAAAJ"

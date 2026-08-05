@@ -1,13 +1,10 @@
 // Imports
-#import "@preview/brilliant-cv:2.0.1": cvSection, cvEntry
-#let metadata = toml("../metadata.toml")
-#let cvSection = cvSection.with(metadata: metadata)
-#let cvEntry = cvEntry.with(metadata: metadata)
+#import "../../third_party/brilliant-cv/src/lib.typ": cv-entry, cv-section
 
 
-#cvSection("Projects & Associations")
+#cv-section("Projects")
 
-#cvEntry(
+#cv-entry(
   title: [Volunteer Data Analyst],
   society: [ABC Nonprofit Organization],
   date: [2019 - Present],

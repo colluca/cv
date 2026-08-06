@@ -73,9 +73,55 @@
   }
 }
 
+// Normalize display names to lower-case asset slugs, e.g. "Picobello" ->
+// "picobello" for fig/chips/picobello.jpg.
+#let slugify-name(name) = {
+  lower(str(name)).replace(" ", "-")
+}
+
+// A linked chip tile for tapeout sections. The image is loaded from
+// `fig/chips/<slug>.jpg`, where `slug` defaults to a lower-case version of
+// `name`. Pass `chip-size` to control the rendered image height while
+// preserving the image's aspect ratio. The whole image+label tile links to
+// `url`; if omitted, the URL is built as
+// `http://asic.ethz.ch/<year>/<name>.html`. Pass `shadow-offset` and
+// `shadow-fill` to tune the subtle chip-image shadow.
+#let chip(name, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 10.5pt, label-gap: -4pt, shadow-offset: 1.8pt, shadow-fill: rgb("#00000026")) = {
+  let slug = if slug == none { slugify-name(name) } else { slug }
+  let url = if url == none {
+    "http://asic.ethz.ch/" + str(year) + "/" + str(name).replace(" ", "") + ".html"
+  } else {
+    url
+  }
+  let chip-size = if image-height == none { chip-size } else { image-height }
+  let image-path = "../fig/chips/" + slug + if name == "Xavier" { ".png" } else { ".jpg" }
+  let chip-image = context {
+    let image-content = image(image-path, height: chip-size)
+    let image-size = measure(image-content)
+    box(
+      width: image-size.width + shadow-offset,
+      height: image-size.height + shadow-offset,
+    )[
+      #place(dx: shadow-offset, dy: shadow-offset, rect(
+        width: image-size.width,
+        height: image-size.height,
+        fill: shadow-fill,
+        stroke: none,
+      ))
+      #place(image-content)
+    ]
+  }
+  let body = align(center)[
+    #chip-image
+    #v(label-gap)
+    #text(size: label-size, weight: "medium", name)
+  ]
+  link(url)[#body]
+}
+
 // BibTeX author field ("Last, First and Last2, First2 and ...") to a
-// readable "First Last, First2 Last2, and First3 Last3" list. More than
-// three authors collapses to "First Last et al.".
+// readable "First Last and First2 Last2" or "First Last, First2 Last2, and
+// First3 Last3" list. More than three authors collapses to "First Last et al.".
 #let format-authors(field) = {
   let to-first-last(name) = {
     let parts = name.trim().split(", ")
@@ -84,6 +130,8 @@
   let names = field.split(" and ").map(to-first-last)
   if names.len() == 1 {
     names.at(0)
+  } else if names.len() == 2 {
+    names.join(" and ")
   } else if names.len() <= 3 {
     names.slice(0, -1).join(", ") + ", and " + names.last()
   } else {
@@ -100,7 +148,8 @@
 // override the default 8pt skip above this entry only, e.g. to pull two
 // entries closer together or push them further apart (mirrors cv-entry's
 // `before-skip`). Pass `font-size` to override the entry's text size (default:
-// inherited from the surrounding document).
+// inherited from the surrounding document). Pass `number` to prefix the entry
+// with a plain "[N] " label (e.g. for a running count across a list).
 #let cv-publication-linked(
   bib-text,
   key,
@@ -109,6 +158,7 @@
   accent-color: none,
   before-skip: none,
   font-size: none,
+  number: none,
 ) = {
   set par(justify: true)
   let entry = find-entry(bib-text, key)
@@ -125,7 +175,8 @@
 
   let title = if accent-color == none { title } else { text(fill: accent-color)[#title] }
   let body = [#author. "#title", in #emph(venue).]
-  let content = if url != none { link(url)[#body] } else { body }
+  let prefix = if number != none { "[" + str(number) + "] " } else { "" }
+  let content = if url != none { [#prefix#link(url)[#body]] } else { [#prefix#body] }
 
   let entry-body = pad(
     // Inset horizontally so entries sit indented relative to the full-width
@@ -180,3 +231,120 @@
     ),
   )
 }
+
+// Group an integer's digits with thousands separators, e.g. 1234 -> "1,234".
+#let format-thousands(n) = {
+  let digits = str(n)
+  let count = digits.len()
+  let out = ""
+  for (i, ch) in digits.clusters().enumerate() {
+    if i > 0 and calc.rem(count - i, 3) == 0 { out += "," }
+    out += ch
+  }
+  out
+}
+
+// A row of big-number "stat tiles" (e.g. GitHub contribution counts), each
+// a large accent-colored value over a small gray uppercase label, evenly
+// split across the row's width. `stats` is an array of (value: ..., label:
+// ...) dictionaries. Pass `accent-color` (e.g.
+// resolve-accent-color(metadata.layout.awesome_color)) to color the values
+// the same as the rest of the CV. Pass `before-skip` to override the
+// default 6pt skip above this row only (mirrors skill-row's `before-skip`).
+#let stat-tile-row(stats, accent-color: none, before-skip: 6pt) = {
+  v(before-skip)
+  // Inset horizontally so the row sits indented relative to the full-width
+  // section header/rule above it, matching cv-entry.
+  pad(
+    x: 20pt,
+    table(
+      columns: (1fr,) * stats.len(),
+      inset: 0pt,
+      stroke: none,
+      align: center + horizon,
+      ..stats.map(s => align(center)[
+        #text(size: 22pt, weight: "bold", fill: accent-color, s.value) \
+        #text(size: 9pt, weight: "medium", fill: gray, tracking: 1pt, upper(s.label))
+      ]),
+    ),
+  )
+}
+
+// A single caption+logo tile for project-group. Pass `logo` (e.g. an
+// `image(...)`) to display it below the caption; omitted logos fall back to
+// a plain accent-colored monogram (the caption's first letter) so tiles
+// stay visually aligned even before every project has a real logo asset.
+// Pass `link-url` to make the whole tile (logo and caption) clickable. Pass
+// `show-label: false` when the logo already spells out the name (e.g.
+// Verilator's) and the caption would be redundant — the caption still
+// reserves its layout space via `hide()` so every tile's logo stays at the
+// same height regardless. Pass `label-gap` to override the default 4pt
+// vertical gap between the caption and its logo.
+#let project-tile(name, logo: none, link-url: none, accent-color: none, logo-height: 20pt, show-label: true, label-gap: 4pt) = align(center)[
+  #{
+    let caption = text(size: 8.5pt, weight: "medium", name)
+    if link-url != none {
+      caption = link(link-url)[#caption]
+    }
+    if show-label { caption } else { hide(caption) }
+  }
+  #v(label-gap)
+  #{
+    let logo-content = if logo != none {
+      logo
+    } else {
+      text(size: 14pt, weight: "bold", fill: accent-color, name.first())
+    }
+    if link-url != none {
+      logo-content = link(link-url)[#logo-content]
+    }
+    block(
+      height: logo-height,
+      width: 100%,
+      align(center + horizon, logo-content),
+    )
+  }
+]
+
+// One project group: a row of logo+caption tiles over a shared, centered
+// sub-header (small, gray, uppercase — matching skill-row's label style).
+// `tiles` is an array of (name: ..., logo: ..., link: ..., show-label: ...)
+// dictionaries (`logo`, `link`, and `show-label` optional, see
+// `project-tile`).
+// Pass `accent-color` (e.g.
+// resolve-accent-color(metadata.layout.awesome_color)) to color monogram
+// fallbacks the same as the rest of the CV. Pass `tile-gutter` to adjust the
+// visible horizontal spacing between adjacent tile centers while keeping the
+// tiles spread evenly across the group's full width. Pass `group-label-gap` to
+// override the default 10pt vertical gap between the tiles and the group label.
+// Pass `label-gap` to override the default 4pt vertical gap between each
+// tile's logo and caption (see `project-tile`).
+//
+// This renders a single group only — to lay out several groups side by
+// side (e.g. in a row, each with its own `tile-gutter`), compose multiple
+// `project-group` calls yourself in a `table`/`grid`, same as any other
+// content. Wrap that composition in `block(breakable: false, ...)` if you
+// want the whole row to move together across a page break.
+#let project-group(label, tiles, accent-color: none, tile-gutter: 0pt, group-label-gap: 10pt, label-gap: 4pt) = block(breakable: false, {
+  // With equal `1fr` tracks, a raw table gutter changes adjacent tile-center
+  // spacing by only `gutter / tiles.len()`. Scale the internal gutter so the
+  // public `tile-gutter` value corresponds to the visible spacing adjustment.
+  let table-gutter = tile-gutter * tiles.len()
+  table(
+    columns: (1fr,) * tiles.len(),
+    column-gutter: table-gutter,
+    inset: 0pt,
+    stroke: none,
+    align: center + bottom,
+    ..tiles.map(t => project-tile(
+      t.name,
+      logo: t.at("logo", default: none),
+      link-url: t.at("link", default: none),
+      accent-color: accent-color,
+      show-label: t.at("show-label", default: true),
+      label-gap: label-gap,
+    )),
+  )
+  v(group-label-gap)
+  align(center, text(size: 9pt, weight: "medium", fill: gray, tracking: 1pt, upper(label)))
+})

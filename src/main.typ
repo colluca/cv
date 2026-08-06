@@ -21,5 +21,7 @@
   // "certificates",
   "selected-publications",
   "skills",
+  "open-source",
+  "tapeouts",
   "additional-publications",
 ))

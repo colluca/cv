@@ -6,10 +6,14 @@ FIG_DIR     = $(ROOT_DIR)/fig
 FONTS_DIR   = $(ROOT_DIR)/fonts
 BUILD_DIR   = $(ROOT_DIR)/build
 VENDOR_DIR  = $(ROOT_DIR)/third_party/brilliant-cv
+SCRIPTS_DIR = $(ROOT_DIR)/scripts
 
 FONT_FLAGS = --font-path $(FONTS_DIR)
 
-.PHONY: all cv letter watch clean submodules
+GITHUB_USER = colluca
+STATS_JSON  = $(SRC_DIR)/profile_en/open_source_stats.json
+
+.PHONY: all cv letter watch clean submodules stats
 
 all: cv
 
@@ -18,7 +22,17 @@ all: cv
 submodules:
 	@[ -e "$(VENDOR_DIR)/src/lib.typ" ] || git submodule update --init "$(VENDOR_DIR)"
 
-cv: submodules | $(BUILD_DIR)
+# Convenience alias to (re)generate the open-source contribution stats
+# without building the whole CV. Delete $(STATS_JSON) (or run `make clean`)
+# to force a refresh — this is a file target, so it's cached otherwise
+# since regenerating it hits the GitHub API in full-history mode, which is
+# slow and needs GITHUB_TOKEN set.
+stats: $(STATS_JSON)
+
+$(STATS_JSON):
+	python3 $(SCRIPTS_DIR)/github_contributions.py all $(GITHUB_USER) --merged-only --json $@
+
+cv: submodules $(STATS_JSON) | $(BUILD_DIR)
 	typst compile $(FONT_FLAGS) $(SRC_DIR)/main.typ $(BUILD_DIR)/$(DOC).pdf --root $(ROOT_DIR)
 
 letter: submodules | $(BUILD_DIR)

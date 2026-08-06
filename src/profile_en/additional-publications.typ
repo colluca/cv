@@ -11,6 +11,10 @@
   before-skip: 14pt
 )
 
+// Must match the entry count in selected-publications.typ, so numbering
+// continues on from the selected publications listed above.
+#let base-offset = 3
+
 #for (i, key) in (
   "colagrande2025xbar",
   "colagrande2025gemm",
@@ -29,7 +33,8 @@
     bib-text,
     key,
     accent-color: accent-color,
-    before-skip: if i == 0 { 18pt } else { 12pt }
+    before-skip: if i == 0 { 18pt } else { 12pt },
+    number: base-offset + i + 1,
   )
 }
 

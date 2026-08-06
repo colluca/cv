@@ -12,7 +12,7 @@
 
 #skill-row(
   "Hardware",
-  ("SystemVerilog", "DPI-C", "UVM"),
+  ("SystemVerilog", "AXI", "DPI-C", "UVM"),
   accent-color: accent-color,
   before-skip: 8pt
 )
@@ -30,13 +30,13 @@
 )
 #skill-row(
   "Software",
-  ("C/C++", "RISC-V Asm", "Linker Scripts", "C Runtime", "Python", "GNU Make", "LLVM", "Git", "Linux", "OpenMP", "MPI", "CUDA", "Docker", "Latex", "Typst", "TCL"),
+  ("C/C++", "RISC-V Assembly", "Linker Scripts", "C Runtime", "Python", "GNU Make", "LLVM", "Git", "Linux", "OpenMP", "MPI", "CUDA", "Docker", "LaTeX", "Typst", "Tcl"),
   accent-color: accent-color,
   before-skip: -4pt
 )
 #skill-row(
   "Tools",
-  ("Questa", "Fusion Compiler", "Verilator", "VCS", "Vivado", "Gitlab CI/CD", "GitHub Actions"),
+  ("Questa", "Fusion Compiler", "Verilator", "VCS", "Vivado", "GitLab CI/CD", "GitHub Actions"),
   accent-color: accent-color,
   before-skip: -4pt
 )

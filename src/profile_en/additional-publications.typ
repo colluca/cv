@@ -6,9 +6,12 @@
 #let accent-color = resolve-accent-color(metadata.layout.awesome_color)
 #let bib-text = read("../publications.bib")
 
-#cv-section("Other Publications")
+#cv-section(
+  "Additional Publications",
+  before-skip: 14pt
+)
 
-#for key in (
+#for (i, key) in (
   "colagrande2025xbar",
   "colagrande2025gemm",
   "colagrande2025chaining",
@@ -21,8 +24,13 @@
   "zhang2025flatattention",
   "scheffler2025occamy",
   "potocnik2024",
-) {
-  cv-publication-linked(bib-text, key, accent-color: accent-color)
+).enumerate() {
+  cv-publication-linked(
+    bib-text,
+    key,
+    accent-color: accent-color,
+    before-skip: if i == 0 { 18pt } else { 12pt }
+  )
 }
 
 // #cv-publication(

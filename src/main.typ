@@ -20,6 +20,6 @@
   // "projects",
   // "certificates",
   "selected-publications",
-  // "skills",
-  "other-publications",
+  "skills",
+  "additional-publications",
 ))

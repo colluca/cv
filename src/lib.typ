@@ -4,6 +4,8 @@
 // or Typst API lets us redirect that link onto the rest of the entry, or
 // move it while hiding the URL.
 
+#import "../third_party/brilliant-cv/src/lib.typ": cv-skill-tag
+
 // Extract the field block for `key`, brace-counted so nested braces (e.g.
 // {\"u} accents) don't confuse the boundary.
 #let find-entry(text, key) = {
@@ -91,10 +93,24 @@
 
 // Render one publication as "Authors. "Title," in Venue.", wrapped in a
 // link to its URL/DOI when available. Pass `logo` (e.g. an `image(...)`) to
-// display the venue's logo to the left, same layout as cv-entry's. Pass
-// `accent-color` (e.g. resolve-accent-color(metadata.layout.awesome_color))
-// to color the title the same as the rest of the CV.
-#let cv-publication-linked(bib-text, key, logo: none, accent-color: none) = {
+// display the venue's logo to the left, same layout as cv-entry's; `logo-width`
+// (as a fraction of the entry's width, default 4%) controls its column width.
+// Pass `accent-color` (e.g. resolve-accent-color(metadata.layout.awesome_color))
+// to color the title the same as the rest of the CV. Pass `before-skip` to
+// override the default 8pt skip above this entry only, e.g. to pull two
+// entries closer together or push them further apart (mirrors cv-entry's
+// `before-skip`). Pass `font-size` to override the entry's text size (default:
+// inherited from the surrounding document).
+#let cv-publication-linked(
+  bib-text,
+  key,
+  logo: none,
+  logo-width: 4%,
+  accent-color: none,
+  before-skip: none,
+  font-size: none,
+) = {
+  set par(justify: true)
   let entry = find-entry(bib-text, key)
   let author = format-authors(extract-field(entry.body, "author"))
   let title = extract-field(entry.body, "title")
@@ -111,17 +127,18 @@
   let body = [#author. "#title", in #emph(venue).]
   let content = if url != none { link(url)[#body] } else { body }
 
-  block(
-    above: 8pt,
-    below: 8pt,
+  let entry-body = pad(
+    // Inset horizontally so entries sit indented relative to the full-width
+    // section header/rule above them, matching cv-entry.
+    x: 20pt,
     if logo == none {
       content
     } else {
       table(
-        columns: (4%, 1fr),
+        columns: (logo-width, 1fr),
         inset: 0pt,
         stroke: 0pt,
-        column-gutter: 4pt,
+        column-gutter: 8pt,
         align: horizon,
         {
           set image(width: 100%)
@@ -130,5 +147,36 @@
         content,
       )
     },
+  )
+
+  block(
+    above: if before-skip != none { before-skip } else { 8pt },
+    below: 8pt,
+    if font-size != none { text(size: font-size, entry-body) } else { entry-body },
+  )
+}
+
+// A skills-section row: a category label (small, gray, left-aligned) next
+// to its tags, in a narrow-left-column / wide-right-column layout. Pass
+// `accent-color` (e.g. resolve-accent-color(metadata.layout.awesome_color))
+// to color the tags the same as the rest of the CV. Pass `before-skip` to
+// override the default 6pt skip above this row only, e.g. to pull two rows
+// closer together or push them further apart (mirrors cv-entry's
+// `before-skip`).
+#let skill-row(label, tags, accent-color: none, before-skip: 6pt) = {
+  v(before-skip)
+  // Inset horizontally so rows sit indented relative to the full-width
+  // section header/rule above them, matching cv-entry.
+  pad(
+    x: 20pt,
+    table(
+      columns: (17%, 1fr),
+      inset: 0pt,
+      column-gutter: 10pt,
+      stroke: none,
+      align: left + horizon,
+      text(size: 10pt, weight: "medium", fill: gray, upper(label)),
+      tags.map(t => cv-skill-tag(t, color: accent-color)).join(),
+    ),
   )
 }

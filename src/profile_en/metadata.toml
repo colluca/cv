@@ -43,7 +43,7 @@ letter_footer = "Cover letter"
 
     [layout.footer]
         display_page_counter = false
-        display_footer = true
+        display_footer = false
 
 [personal]
     first_name = "Luca"

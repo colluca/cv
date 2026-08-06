@@ -6,12 +6,23 @@
 #let accent-color = resolve-accent-color(metadata.layout.awesome_color)
 #let bib-text = read("../publications.bib")
 
-#cv-section("Selected Publications")
+#cv-section(
+  "Selected Publications",
+  before-skip: 8pt
+)
 
-#for (key, logo) in (
-  ("colagrande2026slp", "../../fig/logos/micro.png"),
-  ("colagrande2026noc", "../../fig/logos/mlsys.jpeg"),
-  ("paulin2024occamy", "../../fig/logos/vlsi.png"),
-) {
-  cv-publication-linked(bib-text, key, logo: image(logo), accent-color: accent-color)
+#for (i, (key, logo)) in (
+  ("colagrande2026slp", "../../fig/logos/small/micro.png"),
+  ("colagrande2026noc", "../../fig/logos/small/mlsys.jpeg"),
+  ("paulin2024occamy", "../../fig/logos/small/vlsi.png"),
+).enumerate() {
+  cv-publication-linked(
+    bib-text,
+    key,
+    logo: image(logo),
+    logo-width: 4.5%,
+    font-size: 10pt,
+    accent-color: accent-color,
+    before-skip: if i == 0 { 18pt } else { 12pt }
+  )
 }

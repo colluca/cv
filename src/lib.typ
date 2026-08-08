@@ -80,13 +80,12 @@
 }
 
 // A linked chip tile for tapeout sections. The image is loaded from
-// `fig/chips/<slug>.jpg`, where `slug` defaults to a lower-case version of
+// `fig/chips/<slug>.png`, where `slug` defaults to a lower-case version of
 // `name`. Pass `chip-size` to control the rendered image height while
 // preserving the image's aspect ratio. The whole image+label tile links to
 // `url`; if omitted, the URL is built as
-// `http://asic.ethz.ch/<year>/<name>.html`. Pass `shadow-offset` and
-// `shadow-fill` to tune the subtle chip-image shadow.
-#let chip(name, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 10.5pt, label-gap: -4pt, shadow-offset: 1.8pt, shadow-fill: rgb("#00000026")) = {
+// `http://asic.ethz.ch/<year>/<name>.html`.
+#let chip(name, technology, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 12pt, label-gap: -8pt, shadow-offset: 0pt, shadow-fill: none) = {
   let slug = if slug == none { slugify-name(name) } else { slug }
   let url = if url == none {
     "http://asic.ethz.ch/" + str(year) + "/" + str(name).replace(" ", "") + ".html"
@@ -94,20 +93,14 @@
     url
   }
   let chip-size = if image-height == none { chip-size } else { image-height }
-  let image-path = "../fig/chips/" + slug + if name == "Xavier" { ".png" } else { ".jpg" }
+  let image-path = "../fig/chips/" + slug + ".png"
   let chip-image = context {
     let image-content = image(image-path, height: chip-size)
     let image-size = measure(image-content)
     box(
-      width: image-size.width + shadow-offset,
-      height: image-size.height + shadow-offset,
+      width: image-size.width,
+      height: image-size.height,
     )[
-      #place(dx: shadow-offset, dy: shadow-offset, rect(
-        width: image-size.width,
-        height: image-size.height,
-        fill: shadow-fill,
-        stroke: none,
-      ))
       #place(image-content)
     ]
   }
@@ -115,6 +108,8 @@
     #chip-image
     #v(label-gap)
     #text(size: label-size, weight: "medium", name)
+    #v(-8pt)
+    #text(size: 9pt, fill: awesome-colors.at("concrete"), weight: "medium", technology)
   ]
   link(url)[#body]
 }

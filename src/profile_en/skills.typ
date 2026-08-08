@@ -12,7 +12,7 @@
 
 #skill-row(
   "Hardware",
-  ("SystemVerilog", "DPI-C", "UVM"),
+  ("SystemVerilog", "AXI", "DPI-C", "UVM"),
   accent-color: accent-color,
   before-skip: 8pt
 )

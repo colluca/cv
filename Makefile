@@ -38,7 +38,7 @@ cv: submodules $(STATS_JSON) | $(BUILD_DIR)
 letter: submodules | $(BUILD_DIR)
 	typst compile $(FONT_FLAGS) $(SRC_DIR)/letter.typ $(BUILD_DIR)/letter.pdf --root $(ROOT_DIR)
 
-watch: submodules | $(BUILD_DIR)
+watch: submodules $(STATS_JSON) | $(BUILD_DIR)
 	typst watch $(FONT_FLAGS) $(SRC_DIR)/main.typ $(BUILD_DIR)/$(DOC).pdf --root $(ROOT_DIR) &
 
 clean:

@@ -17,9 +17,9 @@
     inset: 0pt,
     stroke: none,
     align: center + horizon,
-    chip("Xavier", year: "2019", chip-size: 76pt),
-    chip("Neo", year: "2022", chip-size: 76pt),
-    chip("Occamy", year: "2022", chip-size: 76pt),
-    chip("Picobello", year: "2025", chip-size: 76pt),
+    chip("Xavier", "TSMC65", year: "2019", chip-size: 80pt),
+    chip("Neo", "TSMC65", year: "2022", chip-size: 80pt),
+    chip("Occamy", "GF12", year: "2022", chip-size: 80pt),
+    chip("Picobello", "TSMC7", year: "2025", chip-size: 80pt),
   ),
 )

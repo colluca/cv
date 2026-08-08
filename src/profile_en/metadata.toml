@@ -1,5 +1,16 @@
-# Italic tagline displayed below name and contact info
-# header_quote = "Experienced Data Analyst looking for a full time job starting from now"
+# Italic tagline displayed below name and contact info. Uncolored segments
+# render in black by default; mark selected phrases with color = "accent" to
+# render them in the profile's accent color.
+header_quote = [
+    { text = "Computer architecture researcher", color = "accent" },
+    { text = " specializing in programmable " },
+    { text = "many-core ", color = "accent" },
+    { text = "accelerators, area-efficient " },
+    { text = "superscalar processor", color = "accent" },
+    { text = " architectures, and scalable " },
+    { text = "on-chip communication", color = "accent" },
+    { text = " fabrics." }
+]
 
 # Text shown in the left side of the footer on CV pages
 cv_footer = "Curriculum vitae"
@@ -10,12 +21,15 @@ letter_footer = "Cover letter"
 [layout]
     # Optional values: skyblue, red, nephritis, concrete, darknight
     # You can also use a custom color by hex code i.e. "#1E90FF"
-    awesome_color = "skyblue"
+    awesome_color = "#006ec7"
+    # Secondary text color used for skill-category labels, open-source metric
+    # labels, project-group labels, and tapeout technology labels.
+    secondary_color = "#323636"
 
     # Skips are for controlling the spacing between sections and entries
     before_section_skip = "1pt"
     before_entry_skip = "1pt"
-    before_entry_description_skip = "1pt"
+    before_entry_description_skip = "-6pt"
 
     paper_size = "a4"
 

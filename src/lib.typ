@@ -73,6 +73,14 @@
   }
 }
 
+#let resolve-secondary-color(value) = {
+  if value in awesome-colors {
+    awesome-colors.at(value)
+  } else {
+    rgb(value)
+  }
+}
+
 // Normalize display names to lower-case asset slugs, e.g. "Picobello" ->
 // "picobello" for fig/chips/picobello.jpg.
 #let slugify-name(name) = {
@@ -85,7 +93,7 @@
 // preserving the image's aspect ratio. The whole image+label tile links to
 // `url`; if omitted, the URL is built as
 // `http://asic.ethz.ch/<year>/<name>.html`.
-#let chip(name, technology, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 12pt, label-gap: -8pt, shadow-offset: 0pt, shadow-fill: none) = {
+#let chip(name, technology, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 12pt, label-gap: -4pt, shadow-offset: 0pt, shadow-fill: none, secondary-color: rgb("#95A5A6"), tertiary-color: rgb("#8b8b8b")) = {
   let slug = if slug == none { slugify-name(name) } else { slug }
   let url = if url == none {
     "http://asic.ethz.ch/" + str(year) + "/" + str(name).replace(" ", "") + ".html"
@@ -108,8 +116,9 @@
     #chip-image
     #v(label-gap)
     #text(size: label-size, weight: "medium", name)
-    #v(-8pt)
-    #text(size: 9pt, fill: awesome-colors.at("concrete"), weight: "medium", technology)
+    #text(size: label-size, weight: "medium", [(#year)])
+    #v(-6pt)
+    #text(size: 10pt, fill: tertiary-color, technology)
   ]
   link(url)[#body]
 }
@@ -161,6 +170,7 @@
   let title = extract-field(entry.body, "title")
   let venue = extract-field(entry.body, "booktitle")
   if venue == none { venue = extract-field(entry.body, "journal") }
+  let year = extract-field(entry.body, "year")
 
   let url = extract-field(entry.body, "url")
   if url == none {
@@ -168,8 +178,13 @@
     if doi != none { url = "https://doi.org/" + doi }
   }
 
-  let title = if accent-color == none { title } else { text(fill: accent-color)[#title] }
-  let body = [#author. "#title", in #emph(venue).]
+  let title = if accent-color == none { ["#title"] } else { text(fill: accent-color)["#title"] }
+  let venue-details = if year != none {
+    [#emph(venue), #year.]
+  } else {
+    [#emph(venue).]
+  }
+  let body = [#author. #title, in #venue-details]
   let prefix = if number != none { "[" + str(number) + "] " } else { "" }
   let content = if url != none { [#prefix#link(url)[#body]] } else { [#prefix#body] }
 
@@ -209,7 +224,7 @@
 // override the default 6pt skip above this row only, e.g. to pull two rows
 // closer together or push them further apart (mirrors cv-entry's
 // `before-skip`).
-#let skill-row(label, tags, accent-color: none, before-skip: 6pt) = {
+#let skill-row(label, tags, accent-color: none, secondary-color: rgb("#95A5A6"), before-skip: 6pt) = {
   v(before-skip)
   // Inset horizontally so rows sit indented relative to the full-width
   // section header/rule above them, matching cv-entry.
@@ -221,8 +236,11 @@
       column-gutter: 10pt,
       stroke: none,
       align: left + horizon,
-      text(size: 10pt, weight: "medium", fill: gray, upper(label)),
-      tags.map(t => cv-skill-tag(t, color: accent-color)).join(),
+      text(size: 10pt, weight: "medium", fill: secondary-color, upper(label)),
+      par(
+        leading: 0.45em,
+        tags.map(t => cv-skill-tag(t, color: accent-color)).join()
+      ),
     ),
   )
 }
@@ -246,22 +264,29 @@
 // resolve-accent-color(metadata.layout.awesome_color)) to color the values
 // the same as the rest of the CV. Pass `before-skip` to override the
 // default 6pt skip above this row only (mirrors skill-row's `before-skip`).
-#let stat-tile-row(stats, accent-color: none, before-skip: 6pt) = {
+// Pass `width` to control how much horizontal space the tile row should use
+// within the section inset; narrower widths stay centered.
+#let stat-tile-row(stats, accent-color: none, secondary-color: rgb("#a7afaf"), before-skip: 6pt, width: 100%) = {
   v(before-skip)
   // Inset horizontally so the row sits indented relative to the full-width
   // section header/rule above it, matching cv-entry.
   pad(
     x: 20pt,
-    table(
-      columns: (1fr,) * stats.len(),
-      inset: 0pt,
-      stroke: none,
-      align: center + horizon,
-      ..stats.map(s => align(center)[
-        #text(size: 22pt, weight: "bold", fill: accent-color, s.value) \
-        #text(size: 9pt, weight: "medium", fill: gray, tracking: 1pt, upper(s.label))
-      ]),
-    ),
+    align(center)[
+      #block(
+        width: width,
+        table(
+          columns: (1fr,) * stats.len(),
+          inset: 0pt,
+          stroke: none,
+          align: center + horizon,
+          ..stats.map(s => align(center)[
+            #text(size: 22pt, weight: "bold", fill: accent-color, s.value) \
+            #text(size: 9pt, weight: "medium", fill: secondary-color, tracking: 1pt, upper(s.label))
+          ]),
+        ),
+      )
+    ],
   )
 }
 
@@ -320,7 +345,7 @@
 // `project-group` calls yourself in a `table`/`grid`, same as any other
 // content. Wrap that composition in `block(breakable: false, ...)` if you
 // want the whole row to move together across a page break.
-#let project-group(label, tiles, accent-color: none, tile-gutter: 0pt, group-label-gap: 10pt, label-gap: 4pt) = block(breakable: false, {
+#let project-group(label, tiles, accent-color: none, secondary-color: rgb("#95A5A6"), tile-gutter: 0pt, group-label-gap: 10pt, label-gap: 4pt) = block(breakable: false, {
   // With equal `1fr` tracks, a raw table gutter changes adjacent tile-center
   // spacing by only `gutter / tiles.len()`. Scale the internal gutter so the
   // public `tile-gutter` value corresponds to the visible spacing adjustment.
@@ -341,5 +366,5 @@
     )),
   )
   v(group-label-gap)
-  align(center, text(size: 9pt, weight: "medium", fill: gray, tracking: 1pt, upper(label)))
+  align(center, text(size: 9pt, weight: "medium", fill: secondary-color, tracking: 1pt, upper(label)))
 })

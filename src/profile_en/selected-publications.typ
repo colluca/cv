@@ -8,7 +8,7 @@
 
 #cv-section(
   "Selected Publications",
-  before-skip: 8pt
+  before-skip: 14pt
 )
 
 #for (i, (key, logo)) in (
@@ -20,7 +20,7 @@
     bib-text,
     key,
     logo: image(logo),
-    logo-width: 4.5%,
+    logo-width: 5%,
     font-size: 10pt,
     accent-color: accent-color,
     before-skip: if i == 0 { 18pt } else { 12pt }

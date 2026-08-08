@@ -20,7 +20,7 @@
   // "projects",
   // "certificates",
   "selected-publications",
-  "skills",
+  "expertise",
   "open-source",
   "tapeouts",
   "additional-publications",

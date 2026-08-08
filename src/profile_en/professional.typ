@@ -8,29 +8,53 @@
 )
 
 #cv-entry-wide-logo(
+  title: [PhD in Computer Engineering],
+  logo: image("../../fig/logos/large/pulp.png"),
+  date: [2021 - Present],
+  before-skip: 0pt,
+  logo-height: 24pt,
+  logo-width: 60pt,
+  grade: [Zurich, CH],
+  description: pad(
+    left: 10pt,
+    list(
+      [Full-stack research and development on programmable many-core processors, from core-level microarchitecture to system-level communication fabrics, with an emphasis on hardware-software co-design.],
+      [Maintained several open-source projects; participated in several tapeouts; published and supervised 20 student theses.],
+      [PhD Dissertation: _"Enhancing Many-Core Processors through Lightweight and Flexible Specializations"_.],
+    ),
+  ),
+  // tags: ("Tags Example here", "Dataiku", "Snowflake", "SparkSQL"),
+)
+
+#cv-entry-wide-logo(
   title: [Graduate Hardware Engineer],
   logo: image("../../fig/logos/large/synthara.svg"),
-  date: [2021 - 2020],
-  before-skip: 4pt,
-  logo-height: 20pt,
+  date: [2020 - 2021],
+  before-skip: 0pt,
+  logo-height: 24pt,
+  logo-width: 60pt,
   grade: [Zurich, CH],
-  // description: list(
-  //   [Lead a team of data scientists and analysts to develop and implement data-driven strategies, develop predictive models and algorithms to support decision-making across the organization],
-  //   [Collaborate with executive leadership to identify business opportunities and drive growth, implement best practices for data governance, quality, and security],
-  // ),
+  description: pad(
+    left: 10pt,
+    list(
+      [Design and verification of a low-power CNN accelerator leveraging weight and activation sparsity, based on #link("https://arxiv.org/abs/1706.01406")[Nullhop].],
+    )
+  ),
   // tags: ("Tags Example here", "Dataiku", "Snowflake", "SparkSQL"),
 )
 
 #cv-entry-wide-logo(
   title: [Hardware Engineering Intern],
   logo: image("../../fig/logos/small/arm.svg"),
-  date: [Dec. 2019 - Sept. 2019],
-  logo-height: 20pt,
+  date: [Sept. 2019 - Dec. 2019],
+  logo-height: 22pt,
   logo-width: 8%,
-  before-skip: -8pt,
+  before-skip: 0pt,
   grade: [Cambridge, UK],
-  // description: list(
-  //   [Analyze large datasets using SQL and Python, collaborate with cross-functional teams to identify business insights],
-  //   [Create data visualizations and dashboards using Tableau, develop and maintain data pipelines using AWS],
-  // ),
+  description: pad(
+    left: 10pt,
+    list(
+      [Demonstrate the integration of a custom hardware accelerator into the ARMv8-based "DesignStart FPGA on Cloud" system.],
+    )
+  ),
 )

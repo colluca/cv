@@ -82,3 +82,6 @@ letter_footer = "Cover letter"
             awesomeIcon = "google-scholar"
             text = ""
             link = "https://scholar.google.com/citations?user=1rKvKZAAAAAJ"
+        [personal.info.custom-nationality]
+            awesomeIcon = "flag"
+            text = ""

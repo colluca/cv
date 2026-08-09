@@ -13,6 +13,13 @@
 #show: cv.with(
   metadata,
   profile-photo: image("../fig/photo.png"),
+  custom-icons: (
+    "custom-nationality": box(
+      width: 13pt,
+      baseline: (shift: 1pt),
+      image("../fig/logos/small/italy.svg", width: 100%)
+    ),
+  ),
 )
 #importModules((
   "education",

@@ -9,7 +9,7 @@
 
 #cv-entry-wide-logo(
   title: [PhD in Computer Engineering],
-  date: [2021 - Present],
+  date: [Oct. 2021 - Dec. 2026],
   logo: image("../../fig/logos/large/eth.png"),
   logo-height: 22pt,
   logo-width: 60pt,
@@ -18,7 +18,7 @@
 
 #cv-entry-wide-logo(
   title: [M.Sc. in Electrical Engineering],
-  date: [2018 - 2020],
+  date: [Sep. 2018 - Sep. 2020],
   grade: [GPA 5.5/6],
   logo: image("../../fig/logos/large/eth.png"),
   logo-height: 22pt,
@@ -28,7 +28,7 @@
 
 #cv-entry-wide-logo(
   title: [B.Sc. in Electronics Engineering],
-  date: [2015 - 2018],
+  date: [Sep. 2015 - Jul. 2018],
   grade: [110/110 cum laude],
   logo: image("../../fig/logos/large/polimi.png"),
   logo-height: 22pt,

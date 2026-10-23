@@ -10,7 +10,7 @@
 #cv-entry-wide-logo(
   title: [PhD in Computer Engineering],
   logo: image("../../fig/logos/large/pulp.png"),
-  date: [2021 - Present],
+  date: [Oct. 2021 - Dec. 2026],
   before-skip: 0pt,
   logo-height: 24pt,
   logo-width: 60pt,
@@ -29,7 +29,7 @@
 #cv-entry-wide-logo(
   title: [Graduate Hardware Engineer],
   logo: image("../../fig/logos/large/synthara.svg"),
-  date: [2020 - 2021],
+  date: [Oct. 2020 - Oct. 2021],
   before-skip: 0pt,
   logo-height: 24pt,
   logo-width: 60pt,
@@ -46,7 +46,7 @@
 #cv-entry-wide-logo(
   title: [Hardware Engineering Intern],
   logo: image("../../fig/logos/small/arm.svg"),
-  date: [Sept. 2019 - Dec. 2019],
+  date: [Sep. 2019 - Dec. 2019],
   logo-height: 22pt,
   logo-width: 8%,
   before-skip: 0pt,

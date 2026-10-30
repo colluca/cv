@@ -85,3 +85,18 @@ letter_footer = "Cover letter"
         [personal.info.custom-nationality]
             awesomeIcon = "flag"
             text = ""
+
+# Selected publications, in display order. additional-publications.typ
+# continues its numbering after the last entry.
+[[selected_publications]]
+key = "colagrande2026ooo"
+logo = "../../fig/logos/small/computer.jpeg"
+[[selected_publications]]
+key = "colagrande2026slp"
+logo = "../../fig/logos/small/micro.png"
+[[selected_publications]]
+key = "colagrande2026noc"
+logo = "../../fig/logos/small/mlsys.jpeg"
+[[selected_publications]]
+key = "paulin2024occamy"
+logo = "../../fig/logos/small/vlsi.png"

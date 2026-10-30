@@ -11,9 +11,8 @@
   before-skip: 14pt
 )
 
-// Must match the entry count in selected-publications.typ, so numbering
-// continues on from the selected publications listed above.
-#let base-offset = 3
+// Numbering continues on from the selected publications listed above.
+#let base-offset = metadata.selected_publications.len()
 
 #for (i, key) in (
   "colagrande2025xbar",

@@ -11,15 +11,11 @@
   before-skip: 14pt
 )
 
-#for (i, (key, logo)) in (
-  ("colagrande2026slp", "../../fig/logos/small/micro.png"),
-  ("colagrande2026noc", "../../fig/logos/small/mlsys.jpeg"),
-  ("paulin2024occamy", "../../fig/logos/small/vlsi.png"),
-).enumerate() {
+#for (i, pub) in metadata.selected_publications.enumerate() {
   cv-publication-linked(
     bib-text,
-    key,
-    logo: image(logo),
+    pub.key,
+    logo: image(pub.logo),
     logo-width: 5%,
     font-size: 10pt,
     accent-color: accent-color,

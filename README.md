@@ -20,10 +20,13 @@ clickable.
   certificates, publications, skills)
 - `src/publications.bib` — bibliography for the publications section
 - `fig/` — photo, signature and company/institution logos
-- `fonts/` — vendored Font Awesome 7 fonts (required by the template's icons;
-  the Makefile passes `--font-path fonts` to `typst` so this works without
-  installing system fonts). Roboto and Source Sans 3 (the two other fonts the
-  template needs) are expected to be installed system-wide.
+- `fonts/` — vendored fonts, so the build doesn't depend on system-installed
+  fonts (the Makefile passes `--font-path fonts` to `typst`):
+  - Font Awesome 7, for the template's icons
+  - [Roboto](https://github.com/googlefonts/roboto-3-classic) v3.016 (header
+    font) and [Source Sans 3](https://github.com/adobe-fonts/source-sans)
+    3.052R (body font): static Light, Regular, Medium and Bold weights with
+    their italics, under the SIL Open Font License 1.1 (`*-OFL.txt`)
 - `third_party/brilliant-cv/` — git submodule, the forked template package
 - `scripts/github_contributions.py` — fetches open-source contribution stats
   from the GitHub API into `src/profile_en/open_source_stats.json`

@@ -1,6 +1,7 @@
 # Italic tagline displayed below name and contact info. Uncolored segments
 # render in black by default; mark selected phrases with color = "accent" to
-# render them in the profile's accent color.
+# render them in the profile's accent color. A { break = "<length>" } segment
+# starts a new line with that much extra vertical space above it.
 header_quote = [
     { text = "Computer architecture researcher", color = "accent" },
     { text = " specializing in programmable " },
@@ -9,7 +10,13 @@ header_quote = [
     { text = "superscalar processor", color = "accent" },
     { text = " architectures, and scalable " },
     { text = "on-chip communication", color = "accent" },
-    { text = " fabrics." }
+    { text = " fabrics." },
+    { break = "4pt" },
+    { text = "Currently investigating " },
+    { text = "formal verification", color = "accent" },
+    { text = " techniques to enable " },
+    { text = "AI-driven", color = "accent" },
+    { text = " microarchitecture and RTL design space exploration." }
 ]
 
 # Text shown in the left side of the footer on CV pages

@@ -38,6 +38,9 @@ letter_footer = "Cover letter"
     before_entry_skip = "1pt"
     before_entry_description_skip = "-6pt"
 
+    # Width of the right-hand date column (default 3.6cm)
+    date_width = "3.1cm"
+
     paper_size = "a4"
 
     [layout.fonts]

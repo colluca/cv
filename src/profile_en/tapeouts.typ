@@ -16,14 +16,17 @@
 #pad(
   x: 20pt,
   table(
-    columns: (1fr,) * 4,
-    column-gutter: 0pt,
+    // Natural-width columns spread by fractional gutters, so five chips of
+    // different aspect ratios fit on one row without overlapping.
+    columns: (auto,) * 5,
+    column-gutter: 1fr,
     inset: 0pt,
     stroke: none,
     align: center + horizon,
-    chip("Xavier", "TSMC65", year: "2019", chip-size: 80pt, secondary-color: secondary-color),
-    chip("Neo", "TSMC65", year: "2022", chip-size: 80pt, secondary-color: secondary-color),
-    chip("Occamy", "GF12", year: "2022", chip-size: 80pt, secondary-color: secondary-color),
-    chip("Picobello", "TSMC7", year: "2025", chip-size: 80pt, secondary-color: secondary-color),
+    chip("Xavier", "TSMC65", year: "2019", chip-size: 70pt, secondary-color: secondary-color),
+    chip("Neo", "TSMC65", year: "2022", chip-size: 70pt, secondary-color: secondary-color),
+    chip("Occamy", "GF12", year: "2022", chip-size: 70pt, secondary-color: secondary-color),
+    chip("Picobello", "TSMC7", year: "2025", chip-size: 70pt, secondary-color: secondary-color),
+    chip("Gwaihir", "TSMC7", year: "2027", url: "https://github.com/pulp-platform/gwaihir", chip-size: 70pt, secondary-color: secondary-color),
   ),
 )

@@ -9,7 +9,7 @@
 )
 
 #cv-entry-wide-logo(
-  title: [PhD in Computer Engineering],
+  title: [Doctoral Researcher in Computer Engineering],
   logo: ats-text[ETH Zurich] + image("../../fig/logos/large/pulp.png"),
   date: [Oct. 2021 - Feb. 2027],
   before-skip: 0pt,
@@ -19,7 +19,7 @@
   description: pad(
     left: 10pt,
     list(
-      [Full-stack research and development on programmable manycore processors, from core-level microarchitecture to system-level communication fabrics, with an emphasis on hardware-software co-design.],
+      [Architecture research, RTL design, verification, physical implementation, bare-metal programming and PPA evaluation of programmable heterogeneous manycore SoCs, from core-level microarchitecture to system-level communication fabrics and host-device synchronization, with an emphasis on hardware-software co-design.],
       [Maintained several open-source projects; participated in several tapeouts; proposed and supervised 20 student theses.],
       [PhD Dissertation: _"Enhancing Manycore Processors through Lightweight and Flexible Specializations"_.],
     ),

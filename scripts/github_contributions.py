@@ -22,6 +22,8 @@ to include. To guarantee full coverage regardless of activity volume, every
 query is recursively split into date sub-ranges (bisecting further whenever
 a sub-range's count still exceeds 1000) until each leaf range is guaranteed
 to return every matching item. This trades more API calls for completeness.
+Search requests are paced and GitHub's rate limits are waited out rather
+than treated as errors, so a full-history run can take several minutes.
 
 Setup (dependencies are declared in the repo's pyproject.toml and managed
 with uv; `uv run` creates the environment on first use):
@@ -41,6 +43,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from collections import Counter
 from datetime import date, timedelta
 
@@ -50,6 +53,13 @@ GITHUB_API_URL = "https://api.github.com"
 GITHUB_GRAPHQL_URL = f"{GITHUB_API_URL}/graphql"
 GITHUB_COMMIT_SEARCH_URL = f"{GITHUB_API_URL}/search/commits"
 SEARCH_RESULT_CAP = 1000  # hard limit enforced by GitHub's search API
+
+# Rate limiting. The REST search API allows 30 requests/minute, and bursts
+# can also trip GitHub's undisclosed "secondary" limits, so search requests
+# are spaced out, and rate-limited responses are retried after a wait.
+MIN_SEARCH_INTERVAL = 2.0  # seconds between REST search requests
+MAX_RATE_LIMIT_RETRIES = 5
+MAX_RATE_LIMIT_BACKOFF = 300  # seconds
 
 SEARCH_ISSUE_COUNT_QUERY = """
 query($q: String!) {
@@ -91,8 +101,58 @@ query($q: String!, $cursor: String) {{
 # --------------------------------------------------------------------------
 
 
+def _rate_limit_delay(resp, attempt):
+    """Seconds to wait before retrying `resp`, or None if it was not rate
+    limited. Follows GitHub's guidance: honor Retry-After; if the primary
+    limit is exhausted, wait until it resets; otherwise (secondary limit)
+    wait at least a minute, backing off exponentially."""
+    if resp.status_code not in (403, 429):
+        return None
+    retry_after = resp.headers.get("Retry-After")
+    if retry_after is not None:
+        return float(retry_after)
+    if resp.headers.get("X-RateLimit-Remaining") == "0":
+        reset = float(resp.headers.get("X-RateLimit-Reset", time.time() + 60))
+        return max(reset - time.time(), 0) + 1
+    if "rate limit" in resp.text.lower():
+        return min(60 * 2**attempt, MAX_RATE_LIMIT_BACKOFF)
+    return None  # a genuine 403 (e.g. missing permissions): don't retry
+
+
+class GitHubSession(requests.Session):
+    """A requests.Session that paces REST search requests and waits out
+    GitHub's rate limits (primary and secondary) instead of failing on
+    them. A response still rate limited after MAX_RATE_LIMIT_RETRIES is
+    returned as-is, for the caller's raise_for_status() to report."""
+
+    def __init__(self):
+        super().__init__()
+        self._last_search = 0.0
+
+    def request(self, method, url, *args, **kwargs):
+        attempt = 0
+        while True:
+            if "/search/" in url:
+                wait = self._last_search + MIN_SEARCH_INTERVAL - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                self._last_search = time.monotonic()
+
+            resp = super().request(method, url, *args, **kwargs)
+            delay = _rate_limit_delay(resp, attempt)
+            if delay is None or attempt == MAX_RATE_LIMIT_RETRIES:
+                return resp
+            attempt += 1
+            print(
+                f"Rate limited by GitHub; retrying in {delay:.0f}s "
+                f"(attempt {attempt}/{MAX_RATE_LIMIT_RETRIES})...",
+                file=sys.stderr,
+            )
+            time.sleep(delay)
+
+
 def make_session(token):
-    session = requests.Session()
+    session = GitHubSession()
     session.headers.update(
         {
             "Authorization": f"Bearer {token}",

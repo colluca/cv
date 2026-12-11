@@ -19,7 +19,7 @@
     left: 10pt,
     list(
       [Full-stack research and development on programmable manycore processors, from core-level microarchitecture to system-level communication fabrics, with an emphasis on hardware-software co-design.],
-      [Maintained several open-source projects; participated in several tapeouts; published and supervised 20 student theses.],
+      [Maintained several open-source projects; participated in several tapeouts; proposed and supervised 20 student theses.],
       [PhD Dissertation: _"Enhancing Manycore Processors through Lightweight and Flexible Specializations"_.],
     ),
   ),

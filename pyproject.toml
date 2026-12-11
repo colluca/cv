@@ -1,0 +1,14 @@
+[project]
+name = "cv"
+version = "0.1.0"
+description = "Helper scripts for building the CV (e.g. fetching GitHub contribution stats)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+]
+
+# The repo is not a Python package: only install its dependencies into the
+# environment, not the project itself.
+[tool.uv]
+package = false

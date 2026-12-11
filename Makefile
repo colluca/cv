@@ -29,8 +29,10 @@ submodules:
 # slow and needs GITHUB_TOKEN set.
 stats: $(STATS_JSON)
 
+# Python dependencies are declared in pyproject.toml and pinned in uv.lock;
+# `uv run` syncs the project's .venv before running the script.
 $(STATS_JSON):
-	python3 $(SCRIPTS_DIR)/github_contributions.py all $(GITHUB_USER) --merged-only --json $@
+	uv run --project $(ROOT_DIR) $(SCRIPTS_DIR)/github_contributions.py all $(GITHUB_USER) --merged-only --json $@
 
 cv: submodules $(STATS_JSON) | $(BUILD_DIR)
 	typst compile $(FONT_FLAGS) $(SRC_DIR)/main.typ $(BUILD_DIR)/$(DOC).pdf --root $(ROOT_DIR)

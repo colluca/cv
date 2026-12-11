@@ -25,9 +25,19 @@ clickable.
   installing system fonts). Roboto and Source Sans 3 (the two other fonts the
   template needs) are expected to be installed system-wide.
 - `third_party/brilliant-cv/` — git submodule, the forked template package
+- `scripts/github_contributions.py` — fetches open-source contribution stats
+  from the GitHub API into `src/profile_en/open_source_stats.json`
+  (generated, not tracked)
+- `pyproject.toml`, `uv.lock` — Python dependencies of the scripts, managed
+  with [uv](https://docs.astral.sh/uv/)
 - `build/` — compiled PDFs (generated, not tracked)
 
 ## Usage
+
+Requirements: [Typst](https://typst.app) and [uv](https://docs.astral.sh/uv/)
+(e.g. `brew install typst uv`). uv creates the Python environment for the
+scripts automatically on first use; to set it up ahead of time, run
+`uv sync`.
 
 First clone with submodules (or run `git submodule update --init` after a
 plain clone):
@@ -37,8 +47,13 @@ git clone --recurse-submodules <this-repo>
 
 Build the CV:
 ```bash
+export GITHUB_TOKEN=ghp_xxx  # needed the first time, to fetch the GitHub stats
 make
 ```
+
+The GitHub stats are fetched only when
+`src/profile_en/open_source_stats.json` is missing. To refresh them, delete
+that file and run `make stats` (or `make`).
 
 Build the cover letter:
 ```bash

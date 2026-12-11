@@ -23,18 +23,18 @@ query is recursively split into date sub-ranges (bisecting further whenever
 a sub-range's count still exceeds 1000) until each leaf range is guaranteed
 to return every matching item. This trades more API calls for completeness.
 
-Setup:
-    pip install requests
+Setup (dependencies are declared in the repo's pyproject.toml and managed
+with uv; `uv run` creates the environment on first use):
     export GITHUB_TOKEN=ghp_xxx   # a Personal Access Token, no special scopes needed
                                     # for public data (classic PAT with no scopes, or
                                     # fine-grained PAT with "Public repositories" access)
 
 Usage:
-    python github_contributions.py repos <username>
-    python github_contributions.py repos <username> --merged-only --json out.json
-    python github_contributions.py commits <username> --exclude-namespace <username> --by-repo
-    python github_contributions.py prs <username> --merged-only --by-repo
-    python github_contributions.py all <username> --json out.json
+    uv run scripts/github_contributions.py repos <username>
+    uv run scripts/github_contributions.py repos <username> --merged-only --json out.json
+    uv run scripts/github_contributions.py commits <username> --exclude-namespace <username> --by-repo
+    uv run scripts/github_contributions.py prs <username> --merged-only --by-repo
+    uv run scripts/github_contributions.py all <username> --json out.json
 """
 
 import argparse

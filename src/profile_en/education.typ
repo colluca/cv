@@ -9,7 +9,7 @@
 
 #cv-entry-wide-logo(
   title: [PhD in Computer Engineering],
-  date: [Oct. 2021 - Dec. 2026],
+  date: [Oct. 2021 - Feb. 2027],
   logo: image("../../fig/logos/large/eth.png"),
   logo-height: 22pt,
   logo-width: 60pt,

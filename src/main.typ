@@ -14,7 +14,7 @@
 
 #show: cv.with(
   metadata,
-  profile-photo: image("../fig/photo.png"),
+  profile-photo: image("../fig/photo.jpg"),
   custom-icons: (
     // The LinkedIn, Scholar and nationality entries are icon-only, so spell
     // them out as hidden text for applicant-tracking systems, attached to

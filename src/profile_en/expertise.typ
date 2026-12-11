@@ -14,7 +14,7 @@
 
 #skill-row(
   "Architecture",
-  ("RISC-V", "Superscalar Processors", "Vector Processors", "GPGPUs", "NoCs", "Collective Communication", "DSP Extensions"),
+  ("RISC-V", "Superscalar Processor", "Vector Processor", "GPGPU", "NoC", "Collective Communication", "DSP Extensions"),
   accent-color: accent-color,
   secondary-color: secondary-color,
   before-skip: 8pt
@@ -35,7 +35,7 @@
 )
 #skill-row(
   "Programming",
-  ("Python", "C/C++", "RISC-V Assembly", "Linker Scripts", "C Runtime", "Lean", "CUDA", "OpenMP", "MPI", "LaTeX", "Typst", "Tcl"),
+  ("Python", "C/C++", "RISC-V Assembly", "Linker Script", "C Runtime", "Lean", "CUDA", "OpenMP", "MPI", "LaTeX", "Typst", "Tcl"),
   accent-color: accent-color,
   secondary-color: secondary-color,
   before-skip: -2pt
@@ -49,7 +49,7 @@
 )
 #skill-row(
   "Workloads",
-  ("LLMs", "Stencil Kernels", "CNNs/TCNs", "Monte Carlo", "PRNG", "Transcendental Functions"),
+  ("LLM", "Stencil Kernels", "CNN/TCN", "Monte Carlo", "PRNG", "Transcendental Functions"),
   accent-color: accent-color,
   secondary-color: secondary-color,
   before-skip: -2pt

@@ -14,9 +14,9 @@ header_quote = [
     { break = "4pt" },
     { text = "Currently investigating " },
     { text = "formal verification", color = "accent" },
-    { text = " methods to enable " },
+    { text = " methods to enable autonomous " },
     { text = "AI-driven", color = "accent" },
-    { text = " exploration of microarchitecture and RTL design spaces while guaranteeing functional correctness." }
+    { text = " exploration of microarchitecture and RTL design spaces." }
 ]
 
 # Text shown in the left side of the footer on CV pages

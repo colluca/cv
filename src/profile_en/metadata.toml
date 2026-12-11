@@ -5,7 +5,7 @@
 header_quote = [
     { text = "Computer architecture researcher", color = "accent" },
     { text = " specializing in programmable " },
-    { text = "many-core ", color = "accent" },
+    { text = "manycore ", color = "accent" },
     { text = "accelerators, area-efficient " },
     { text = "superscalar processor", color = "accent" },
     { text = " architectures, and scalable " },

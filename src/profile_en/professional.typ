@@ -18,9 +18,9 @@
   description: pad(
     left: 10pt,
     list(
-      [Full-stack research and development on programmable many-core processors, from core-level microarchitecture to system-level communication fabrics, with an emphasis on hardware-software co-design.],
+      [Full-stack research and development on programmable manycore processors, from core-level microarchitecture to system-level communication fabrics, with an emphasis on hardware-software co-design.],
       [Maintained several open-source projects; participated in several tapeouts; published and supervised 20 student theses.],
-      [PhD Dissertation: _"Enhancing Many-Core Processors through Lightweight and Flexible Specializations"_.],
+      [PhD Dissertation: _"Enhancing Manycore Processors through Lightweight and Flexible Specializations"_.],
     ),
   ),
   // tags: ("Tags Example here", "Dataiku", "Snowflake", "SparkSQL"),

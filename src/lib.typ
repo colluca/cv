@@ -231,7 +231,7 @@
   pad(
     x: 20pt,
     table(
-      columns: (17%, 1fr),
+      columns: (18%, 1fr),
       inset: 0pt,
       column-gutter: 10pt,
       stroke: none,

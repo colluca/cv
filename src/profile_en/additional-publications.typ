@@ -15,8 +15,8 @@
 #let base-offset = metadata.selected_publications.len()
 
 #for (i, key) in (
-  "colagrande2025xbar",
   "colagrande2025gemm",
+  "colagrande2025xbar",
   "colagrande2025chaining",
   "colagrande2025copift",
   "colagrande2026copiftv2",

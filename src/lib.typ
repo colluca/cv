@@ -81,6 +81,19 @@
   }
 }
 
+// Invisible, zero-footprint text for PDF text extraction only: names that
+// the page shows as pictures (institution logos, header icons), so
+// applicant-tracking systems can read them. Fully transparent rather than
+// white, so it can't show through on top of a logo, and not hide(), which
+// drops the text from the PDF altogether. Keep it to what the page already
+// shows: hidden keyword lists are what some screeners flag. Size it so the
+// text fits inside the picture it labels; overlapping visible text can
+// interleave the two in extraction.
+#let ats-text(body, size: 4pt, alignment: horizon + left, width: auto) = place(
+  alignment,
+  box(width: width, text(size: size, fill: rgb(0, 0, 0, 0), body)),
+)
+
 // Normalize display names to lower-case asset slugs, e.g. "Picobello" ->
 // "picobello" for fig/chips/picobello.jpg.
 #let slugify-name(name) = {

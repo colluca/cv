@@ -1,5 +1,6 @@
 // Imports
 #import "../../third_party/brilliant-cv/src/lib.typ": cv-entry, cv-entry-wide-logo, cv-section
+#import "../lib.typ": ats-text
 
 
 #cv-section(
@@ -9,7 +10,7 @@
 
 #cv-entry-wide-logo(
   title: [PhD in Computer Engineering],
-  logo: image("../../fig/logos/large/pulp.png"),
+  logo: ats-text[ETH Zurich] + image("../../fig/logos/large/pulp.png"),
   date: [Oct. 2021 - Feb. 2027],
   before-skip: 0pt,
   logo-height: 24pt,
@@ -45,7 +46,7 @@
 
 #cv-entry-wide-logo(
   title: [Hardware Engineering Intern],
-  logo: image("../../fig/logos/small/arm.svg"),
+  logo: ats-text[Arm] + image("../../fig/logos/small/arm.svg"),
   date: [Sep. 2019 - Dec. 2019],
   logo-height: 22pt,
   logo-width: 8%,

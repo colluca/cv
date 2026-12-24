@@ -1,5 +1,5 @@
 // Imports
-#import "../../third_party/brilliant-cv/src/lib.typ": cv-entry, cv-section
+#import "../components.typ": cv-entry, cv-section
 
 
 #cv-section("Projects")

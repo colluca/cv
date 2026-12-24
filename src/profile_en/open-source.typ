@@ -1,6 +1,5 @@
 // Imports
-#import "../../third_party/brilliant-cv/src/lib.typ": cv-section
-#import "../lib.typ": resolve-accent-color, resolve-secondary-color, stat-tile-row, project-group, format-thousands
+#import "../components.typ": cv-section, format-thousands, project-group, project-group-row, resolve-accent-color, resolve-secondary-color, stat-tile-row
 
 #let metadata = toml("./metadata.toml")
 #let accent-color = resolve-accent-color(metadata.layout.awesome_color)
@@ -32,68 +31,57 @@
   width: 80%
 )
 
-#v(8pt)
-// breakable: false keeps the two groups from splitting across a page
-// boundary between them.
-#block(breakable: false, pad(
-  // Inset horizontally so the row sits indented relative to the full-width
-  // section header/rule above it, matching cv-entry.
-  x: 20pt,
-  table(
-    columns: (1fr, 1fr),
-    column-gutter: 24pt,
-    inset: 0pt,
-    stroke: none,
-    align: top,
-    project-group(
-      "Selected External Contributions",
+#project-group-row(
+  before-skip: 8pt,
+  column-gutter: 24pt,
+  project-group(
+    "Selected External Contributions",
+    (
       (
-        (
-          name: "Verilator",
-          logo: image("../../fig/logos/small/verilator.png", height: 24pt),
-          link: "https://github.com/verilator/verilator/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
-        ),
-        (
-          name: "CVA6",
-          logo: image("../../fig/logos/small/openhwgroup.png", height: 24pt),
-          link: "https://github.com/openhwgroup/cva6/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
-        ),
-        (
-          name: "riscv-opcodes",
-          logo: image("../../fig/logos/small/riscv.svg", height: 24pt),
-          link: "https://github.com/riscv/riscv-opcodes/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
-        ),
+        name: "Verilator",
+        logo: image("../../fig/logos/small/verilator.png", height: 24pt),
+        link: "https://github.com/verilator/verilator/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
       ),
-      accent-color: accent-color,
-      secondary-color: secondary-color,
-      tile-gutter: -25pt,
-      label-gap: -6pt,
-      group-label-gap: -4pt
-    ),
-    project-group(
-      "Actively Maintained PULP Projects",
       (
-        (
-          name: "PULP LLVM",
-          logo: image("../../fig/logos/small/llvm.png", height: 24pt),
-          link: "https://github.com/pulp-platform/llvm-project",
-        ),
-        (
-          name: "Snitch/Schnizo",
-          logo: image("../../fig/logos/small/snitch.svg", height: 24pt),
-          link: "https://github.com/pulp-platform/snitch_cluster",
-        ),
-        (
-          name: "Gwaihir SoC",
-          logo: image("../../fig/logos/small/gwaihir.png", height: 24pt),
-          link: "https://github.com/pulp-platform/gwaihir",
-        ),
+        name: "CVA6",
+        logo: image("../../fig/logos/small/openhwgroup.png", height: 24pt),
+        link: "https://github.com/openhwgroup/cva6/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
       ),
-      accent-color: accent-color,
-      secondary-color: secondary-color,
-      tile-gutter: -8pt,
-      label-gap: -6pt,
-      group-label-gap: -4pt
+      (
+        name: "riscv-opcodes",
+        logo: image("../../fig/logos/small/riscv.svg", height: 24pt),
+        link: "https://github.com/riscv/riscv-opcodes/pulls?q=is%3Apr+is%3Aclosed+is%3Amerged+author%3Acolluca",
+      ),
     ),
+    accent-color: accent-color,
+    secondary-color: secondary-color,
+    tile-gutter: -25pt,
+    label-gap: -6pt,
+    group-label-gap: -4pt
   ),
-))
+  project-group(
+    "Actively Maintained PULP Projects",
+    (
+      (
+        name: "PULP LLVM",
+        logo: image("../../fig/logos/small/llvm.png", height: 24pt),
+        link: "https://github.com/pulp-platform/llvm-project",
+      ),
+      (
+        name: "Snitch/Schnizo",
+        logo: image("../../fig/logos/small/snitch.svg", height: 24pt),
+        link: "https://github.com/pulp-platform/snitch_cluster",
+      ),
+      (
+        name: "Gwaihir SoC",
+        logo: image("../../fig/logos/small/gwaihir.png", height: 24pt),
+        link: "https://github.com/pulp-platform/gwaihir",
+      ),
+    ),
+    accent-color: accent-color,
+    secondary-color: secondary-color,
+    tile-gutter: -8pt,
+    label-gap: -6pt,
+    group-label-gap: -4pt
+  ),
+)

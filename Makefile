@@ -13,7 +13,7 @@ FONT_FLAGS = --font-path $(FONTS_DIR)
 GITHUB_USER = colluca
 STATS_JSON  = $(SRC_DIR)/profile_en/open_source_stats.json
 
-.PHONY: all cv letter watch clean submodules stats
+.PHONY: all cv html letter watch clean submodules stats
 
 all: cv
 
@@ -36,6 +36,13 @@ $(STATS_JSON):
 
 cv: submodules $(STATS_JSON) | $(BUILD_DIR)
 	typst compile $(FONT_FLAGS) $(SRC_DIR)/main.typ $(BUILD_DIR)/$(DOC).pdf --root $(ROOT_DIR)
+
+# Semantic HTML version of the CV (Typst's experimental HTML export, see
+# src/html.typ). Images are referenced, not embedded: the --input makes them
+# resolve to ../fig/ from build/cv.html. A website embedding the CV passes
+# its own cv-asset-base and serves fig/ there.
+html: submodules $(STATS_JSON) | $(BUILD_DIR)
+	typst compile --features html --format html $(FONT_FLAGS) $(SRC_DIR)/main.typ $(BUILD_DIR)/$(DOC).html --root $(ROOT_DIR) --input cv-asset-base=../
 
 letter: submodules | $(BUILD_DIR)
 	typst compile $(FONT_FLAGS) $(SRC_DIR)/letter.typ $(BUILD_DIR)/letter.pdf --root $(ROOT_DIR)

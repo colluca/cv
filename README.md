@@ -14,6 +14,13 @@ clickable.
 ## Structure
 
 - `src/main.typ` — CV entry point
+- `src/components.typ` — the building blocks section files import (entries,
+  sections, publication lines, skill rows, chip tiles, ...). Each one renders
+  through the template and `src/lib.typ` for the PDF, or through
+  `src/html.typ` for the HTML version
+- `src/lib.typ` — custom components and helpers for the PDF layout
+- `src/html.typ` — HTML renderings of the same components: plain semantic
+  markup with `cv-*` classes, no styling
 - `src/letter.typ` — cover letter entry point
 - `src/profile_en/metadata.toml` — personal info, layout and text settings
 - `src/profile_en/` — CV sections (education, professional, projects,
@@ -58,6 +65,11 @@ The GitHub stats are fetched only when
 `src/profile_en/open_source_stats.json` is missing. To refresh them, delete
 that file and run `make stats` (or `make`).
 
+Build the HTML version (`build/cv.html`, unstyled; the website styles it):
+```bash
+make html
+```
+
 Build the cover letter:
 ```bash
 make letter
@@ -72,6 +84,17 @@ Clean build artifacts:
 ```bash
 make clean
 ```
+
+## HTML output
+
+The same sources also compile to HTML with Typst's (still experimental) HTML
+export. For that to work, section files must use components from
+`src/components.typ` rather than raw layout (`pad`, `v`, `place`, layout
+tables, ...), which HTML export silently drops together with their content.
+When a section needs new layout, add a component with a paged version in
+`src/lib.typ` and an HTML version in `src/html.typ`, and register it in
+`src/components.typ`. Components can take an `org:` argument naming the
+institution behind a logo; the PDF ignores it, the HTML uses it as alt text.
 
 ## Customizing
 

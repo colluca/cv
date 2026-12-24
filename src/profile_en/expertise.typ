@@ -1,6 +1,5 @@
 // Imports
-#import "../../third_party/brilliant-cv/src/lib.typ": cv-section
-#import "../lib.typ": resolve-accent-color, resolve-secondary-color, skill-row
+#import "../components.typ": cv-section, resolve-accent-color, resolve-secondary-color, skill-row
 
 #let metadata = toml("./metadata.toml")
 #let accent-color = resolve-accent-color(metadata.layout.awesome_color)

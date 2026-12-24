@@ -1,6 +1,5 @@
 // Imports
-#import "../../third_party/brilliant-cv/src/lib.typ": cv-entry, cv-entry-wide-logo, cv-section, h-bar
-#import "../lib.typ": ats-text
+#import "../components.typ": ats-text, cv-entry-wide-logo, cv-section
 
 
 #cv-section(
@@ -12,6 +11,7 @@
   title: [PhD in Computer Engineering],
   date: [Oct. 2021 - Feb. 2027],
   logo: ats-text[ETH Zurich] + image("../../fig/logos/large/eth.png"),
+  org: [ETH Zurich],
   logo-height: 22pt,
   logo-width: 60pt,
   before-skip: 4pt,
@@ -22,6 +22,7 @@
   date: [Sep. 2018 - Sep. 2020],
   grade: [GPA 5.5/6],
   logo: ats-text[ETH Zurich] + image("../../fig/logos/large/eth.png"),
+  org: [ETH Zurich],
   logo-height: 22pt,
   logo-width: 60pt,
   before-skip: -8pt,
@@ -32,6 +33,7 @@
   date: [Sep. 2015 - Jul. 2018],
   grade: [110/110 cum laude],
   logo: ats-text[Politecnico di Milano] + image("../../fig/logos/large/polimi.png"),
+  org: [Politecnico di Milano],
   logo-height: 22pt,
   logo-width: 60pt,
   before-skip: -8pt,

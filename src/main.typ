@@ -1,6 +1,5 @@
 // Imports
-#import "../third_party/brilliant-cv/src/lib.typ": cv
-#import "lib.typ": ats-text
+#import "components.typ": ats-text, cv
 #let metadata = toml("./profile_en/metadata.toml")
 #let info = metadata.personal.info
 #let importModules(modules) = {

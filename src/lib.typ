@@ -100,6 +100,17 @@
   lower(str(name)).replace(" ", "-")
 }
 
+// Resolve a chip's image slug and link target (see `chip`). Shared with the
+// HTML rendering in html.typ, so both outputs point at the same places.
+#let chip-target(name, year: "2025", url: none, slug: none) = (
+  slug: if slug == none { slugify-name(name) } else { slug },
+  url: if url == none {
+    "http://asic.ethz.ch/" + str(year) + "/" + str(name).replace(" ", "") + ".html"
+  } else {
+    url
+  },
+)
+
 // A linked chip tile for tapeout sections. The image is loaded from
 // `fig/chips/<slug>.png`, where `slug` defaults to a lower-case version of
 // `name`. Pass `chip-size` to control the rendered image height while
@@ -107,12 +118,7 @@
 // `url`; if omitted, the URL is built as
 // `http://asic.ethz.ch/<year>/<name>.html`.
 #let chip(name, technology, year: "2025", url: none, slug: none, chip-size: 46pt, image-height: none, label-size: 12pt, label-gap: -4pt, shadow-offset: 0pt, shadow-fill: none, secondary-color: rgb("#95A5A6"), tertiary-color: rgb("#8b8b8b")) = {
-  let slug = if slug == none { slugify-name(name) } else { slug }
-  let url = if url == none {
-    "http://asic.ethz.ch/" + str(year) + "/" + str(name).replace(" ", "") + ".html"
-  } else {
-    url
-  }
+  let (slug, url) = chip-target(name, year: year, url: url, slug: slug)
   let chip-size = if image-height == none { chip-size } else { image-height }
   let image-path = "../fig/chips/" + slug + ".png"
   let chip-image = context {
@@ -136,6 +142,26 @@
   link(url)[#body]
 }
 
+// A row of `chip` tiles, spread across the section's width.
+#let chip-row(..chips, before-skip: 8pt) = {
+  v(before-skip)
+  pad(
+    // Inset horizontally so the row sits indented relative to the full-width
+    // section header/rule above it, matching cv-entry.
+    x: 20pt,
+    table(
+      // Natural-width columns spread by fractional gutters, so chips of
+      // different aspect ratios fit on one row without overlapping.
+      columns: (auto,) * chips.pos().len(),
+      column-gutter: 1fr,
+      inset: 0pt,
+      stroke: none,
+      align: center + horizon,
+      ..chips.pos(),
+    ),
+  )
+}
+
 // BibTeX author field ("Last, First and Last2, First2 and ...") to a
 // readable "First Last and First2 Last2" or "First Last, First2 Last2, and
 // First3 Last3" list. More than three authors collapses to "First Last et al.".
@@ -154,6 +180,28 @@
   } else {
     names.at(0) + " et al"
   }
+}
+
+// Look up one publication in the .bib text and return the fields the CV
+// shows: (author, title, venue, year, url). `year` is none if the entry has
+// none; `url` falls back to the DOI link, or
+// none if the entry has neither.
+#let parse-publication(bib-text, key) = {
+  let entry = find-entry(bib-text, key)
+  let venue = extract-field(entry.body, "booktitle")
+  if venue == none { venue = extract-field(entry.body, "journal") }
+  let url = extract-field(entry.body, "url")
+  if url == none {
+    let doi = extract-field(entry.body, "doi")
+    if doi != none { url = "https://doi.org/" + doi }
+  }
+  (
+    author: format-authors(extract-field(entry.body, "author")),
+    title: extract-field(entry.body, "title"),
+    venue: venue,
+    year: extract-field(entry.body, "year"),
+    url: url,
+  )
 }
 
 // Render one publication as "Authors. "Title," in Venue.", wrapped in a
@@ -178,18 +226,7 @@
   number: none,
 ) = {
   set par(justify: true)
-  let entry = find-entry(bib-text, key)
-  let author = format-authors(extract-field(entry.body, "author"))
-  let title = extract-field(entry.body, "title")
-  let venue = extract-field(entry.body, "booktitle")
-  if venue == none { venue = extract-field(entry.body, "journal") }
-  let year = extract-field(entry.body, "year")
-
-  let url = extract-field(entry.body, "url")
-  if url == none {
-    let doi = extract-field(entry.body, "doi")
-    if doi != none { url = "https://doi.org/" + doi }
-  }
+  let (author, title, venue, year, url) = parse-publication(bib-text, key)
 
   let title = if accent-color == none { ["#title"] } else { text(fill: accent-color)["#title"] }
   let venue-details = if year != none {
@@ -381,3 +418,22 @@
   v(group-label-gap)
   align(center, text(size: 9pt, weight: "medium", fill: secondary-color, tracking: 1pt, upper(label)))
 })
+
+// Several `project-group`s side by side, e.g. external contributions next
+// to maintained projects. The whole row is kept on one page.
+#let project-group-row(..groups, before-skip: 16pt, column-gutter: 24pt) = {
+  v(before-skip)
+  block(breakable: false, pad(
+    // Inset horizontally so the row sits indented relative to the full-width
+    // section header/rule above it, matching cv-entry.
+    x: 20pt,
+    table(
+      columns: (1fr,) * groups.pos().len(),
+      column-gutter: column-gutter,
+      inset: 0pt,
+      stroke: none,
+      align: top,
+      ..groups.pos(),
+    ),
+  ))
+}

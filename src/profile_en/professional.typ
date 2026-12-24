@@ -1,6 +1,5 @@
 // Imports
-#import "../../third_party/brilliant-cv/src/lib.typ": cv-entry, cv-entry-wide-logo, cv-section
-#import "../lib.typ": ats-text
+#import "../components.typ": ats-text, cv-entry-wide-logo, cv-section
 
 
 #cv-section(
@@ -11,6 +10,7 @@
 #cv-entry-wide-logo(
   title: [Doctoral Researcher in Computer Engineering],
   logo: ats-text[ETH Zurich] + image("../../fig/logos/large/pulp.png"),
+  org: [PULP Platform, ETH Zurich],
   date: [Oct. 2021 - Feb. 2027],
   before-skip: 0pt,
   logo-height: 24pt,
@@ -30,6 +30,7 @@
 #cv-entry-wide-logo(
   title: [Graduate Hardware Engineer],
   logo: image("../../fig/logos/large/synthara.svg"),
+  org: [Synthara],
   date: [Oct. 2020 - Oct. 2021],
   before-skip: 0pt,
   logo-height: 24pt,
@@ -47,6 +48,7 @@
 #cv-entry-wide-logo(
   title: [Hardware Engineering Intern],
   logo: ats-text[Arm] + image("../../fig/logos/small/arm.svg"),
+  org: [Arm],
   date: [Sep. 2019 - Dec. 2019],
   logo-height: 22pt,
   logo-width: 8%,

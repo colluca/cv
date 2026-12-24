@@ -1,3 +1,3 @@
 [submodule "third_party/brilliant-cv"]
 	path = third_party/brilliant-cv
-	url = git@github.com:colluca/brilliant-CV.git
+	url = https://github.com/colluca/brilliant-CV.git

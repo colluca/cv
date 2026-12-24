@@ -1,0 +1,446 @@
+{
+  "repos": [
+    {
+      "nameWithOwner": "verilator/verilator",
+      "url": "https://github.com/verilator/verilator",
+      "description": "Verilator open-source SystemVerilog simulator and lint system",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 3819,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "openhwgroup/cva6",
+      "url": "https://github.com/openhwgroup/cva6",
+      "description": "The CORE-V CVA6 is a highly configurable, 6-stage RISC-V core for both application and embedded applications. Application class configurations are capable of booting Linux.",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 3059,
+      "primaryLanguage": {
+        "name": "Assembly"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/axi",
+      "url": "https://github.com/pulp-platform/axi",
+      "description": "AXI SystemVerilog synthesizable IP modules and verification infrastructure for high-performance on-chip communication",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 1649,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "riscv/riscv-opcodes",
+      "url": "https://github.com/riscv/riscv-opcodes",
+      "description": "RISC-V Opcodes",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 872,
+      "primaryLanguage": {
+        "name": "Python"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/common_cells",
+      "url": "https://github.com/pulp-platform/common_cells",
+      "description": "Common SystemVerilog components",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 776,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "Fred78290/nct6687d",
+      "url": "https://github.com/Fred78290/nct6687d",
+      "description": "Linux kernel module for Nuvoton NCT6687-R",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 438,
+      "primaryLanguage": {
+        "name": "C"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/bender",
+      "url": "https://github.com/pulp-platform/bender",
+      "description": "A dependency management tool for hardware projects.",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 383,
+      "primaryLanguage": {
+        "name": "Rust"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/cheshire",
+      "url": "https://github.com/pulp-platform/cheshire",
+      "description": "A minimal Linux-capable 64-bit RISC-V SoC built around CVA6",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 356,
+      "primaryLanguage": {
+        "name": "Verilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/FlooNoC",
+      "url": "https://github.com/pulp-platform/FlooNoC",
+      "description": "A Fast, Low-Overhead On-chip Network",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 325,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/riscv-dbg",
+      "url": "https://github.com/pulp-platform/riscv-dbg",
+      "description": "RISC-V Debug Support for our PULP RISC-V Cores",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 321,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/snitch",
+      "url": "https://github.com/pulp-platform/snitch",
+      "description": "\u26d4 DEPRECATED \u26d4 Lean but mean RISC-V system!",
+      "isFork": false,
+      "isArchived": true,
+      "stargazerCount": 230,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/iDMA",
+      "url": "https://github.com/pulp-platform/iDMA",
+      "description": "A modular, parametrizable, and highly flexible Data Movement Accelerator (DMA)",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 225,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/snitch_cluster",
+      "url": "https://github.com/pulp-platform/snitch_cluster",
+      "description": "An energy-efficient RISC-V floating-point compute cluster.",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 144,
+      "primaryLanguage": {
+        "name": "C"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/register_interface",
+      "url": "https://github.com/pulp-platform/register_interface",
+      "description": "Generic Register Interface (contains various adapters)",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 141,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/tech_cells_generic",
+      "url": "https://github.com/pulp-platform/tech_cells_generic",
+      "description": "Technology dependent cells instantiated in the design for generic process (simulation, FPGA)",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 95,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "sou1118/typdiff",
+      "url": "https://github.com/sou1118/typdiff",
+      "description": "A diff tool for Typst documents, similar to latexdiff for LaTeX",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 65,
+      "primaryLanguage": {
+        "name": "Rust"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/occamy",
+      "url": "https://github.com/pulp-platform/occamy",
+      "description": "A high-efficiency system-on-chip for floating-point compute workloads.",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 52,
+      "primaryLanguage": {
+        "name": "Python"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/serial_link",
+      "url": "https://github.com/pulp-platform/serial_link",
+      "description": "A simple, scalable, source-synchronous, all-digital DDR link",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 39,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/picobello",
+      "url": "https://github.com/pulp-platform/picobello",
+      "description": "whatever it means",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 18,
+      "primaryLanguage": {
+        "name": "C"
+      }
+    },
+    {
+      "nameWithOwner": "zarubaf/tsunami",
+      "url": "https://github.com/zarubaf/tsunami",
+      "description": "Ride the Wellen! \ud83c\udf0a",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 13,
+      "primaryLanguage": {
+        "name": "Rust"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/pulp-actions",
+      "url": "https://github.com/pulp-platform/pulp-actions",
+      "description": null,
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 11,
+      "primaryLanguage": {
+        "name": "Python"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/gwaihir",
+      "url": "https://github.com/pulp-platform/gwaihir",
+      "description": "aka Lago-Mio",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 5,
+      "primaryLanguage": {
+        "name": "C"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/cluster_icache",
+      "url": "https://github.com/pulp-platform/cluster_icache",
+      "description": "An instruction cache for processor clusters, originally developed for the snitch cluster.",
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 5,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/scm",
+      "url": "https://github.com/pulp-platform/scm",
+      "description": null,
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 5,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/PeakRDL-rawheader",
+      "url": "https://github.com/pulp-platform/PeakRDL-rawheader",
+      "description": null,
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 2,
+      "primaryLanguage": {
+        "name": "Python"
+      }
+    },
+    {
+      "nameWithOwner": "pulp-platform/core_ips",
+      "url": "https://github.com/pulp-platform/core_ips",
+      "description": null,
+      "isFork": false,
+      "isArchived": false,
+      "stargazerCount": 0,
+      "primaryLanguage": {
+        "name": "SystemVerilog"
+      }
+    }
+  ],
+  "commits": {
+    "total": 1297,
+    "by_repo": {
+      "colluca/schnizo": 169,
+      "pulp-platform/snitch_cluster": 133,
+      "rgantonio/snax_rebase": 70,
+      "pulp-platform/common_cells": 49,
+      "colluca/occamy": 49,
+      "pulp-platform/occamy": 49,
+      "rgantonio/snitch_cluster_rebase": 48,
+      "MargZhao/MX_SNAX_integration": 48,
+      "AoRuichu/SNAX-Chisel": 48,
+      "Miguel11Simoes/snax_cluster": 48,
+      "KULeuven-MICAS/HeMAiA": 41,
+      "wenbo-li-ee/HeMAiA": 41,
+      "ncppd/snitch-u280": 26,
+      "pulp-platform/snitch": 26,
+      "colluca/pymakeutils": 13,
+      "actions-marketplace-validations/colluca_pymakeutils": 13,
+      "colluca/wordle": 12,
+      "pulp-platform/gwaihir": 11,
+      "gvilums/snitch-onnx": 10,
+      "pulp-platform/bender": 10,
+      "colluca/paper-template": 10,
+      "pulp-platform/core_ips": 9,
+      "colluca/make-prerequisites-changed": 8,
+      "betherworld/MrBeans": 7,
+      "colluca/pc-build": 7,
+      "pulp-platform/picobello": 7,
+      "pulp-platform/axi": 6,
+      "whoiskaiii/axi": 6,
+      "Mani-0441/cva6": 6,
+      "mamed00-dotcom/cva6-workspace": 6,
+      "hpc-ulisboa/RV-EBS-CVA6-DATE25": 6,
+      "meetzankat/cva6-custom-ai-isa": 6,
+      "markaulunGH/cva6": 6,
+      "Rxbber-dxcky/cva6": 6,
+      "Padra99/Dragonfly": 6,
+      "AlexChenIC/cva6-rigoletto-ci-v2": 6,
+      "etcimon/GSys-LibreCore": 6,
+      "project-starch/caplifive-cva6": 6,
+      "ysh702/cva6-vhdc-core": 6,
+      "gcchri/cva6-sslp": 6,
+      "RTOSUnit/cva6": 6,
+      "AlexChenIC/cva6-tier-ci-test-20260427": 6,
+      "zero-day-labs/cheri-cva6": 6,
+      "ashraf629/cheri-cva6": 6,
+      "openhwgroup/cva6": 6,
+      "ArtemiStam/Matrix-Multiplication-Accelerator-on-cva6": 6,
+      "sjo99-kr/TAGE-Branch-Predictor-with-RISC-V": 6,
+      "Marco781227/CVA6_Conditional_Float_MOV": 6,
+      "transportboyer/cva6-mismatch": 6,
+      "cepdnaclk/e20-4yp-Reducing-Context-Switching-Latency-in-RTES-Using-RFP": 6,
+      "EmmanuelScience/PD": 6,
+      "ejga2001/cva6": 6,
+      "AlexChenIC/cva6-rigoletto-ci": 6,
+      "bristolcrypto/mpise-cva6": 6,
+      "shb96/cva6-dvlsi": 6,
+      "kovalchuk026/dromcva6": 6,
+      "opencompl/riscv-paper-experiments": 6,
+      "pulp-platform/reqrsp_interface": 6,
+      "iEDA-Open-Source-Core-Project/cva6": 5,
+      "mayyxeng/cva6-synth-sim": 5,
+      "zhangsai-eagis/ariane": 5,
+      "colluca/list-make-prerequisites": 5,
+      "verilator/verilator": 5,
+      "mneilly/verilator": 5,
+      "litex-hub/pythondata-cpu-cva6": 4,
+      "Mani-0441/common_cells": 4,
+      "Mani-0441/register_interface": 4,
+      "pulp-platform/pulp-actions": 4,
+      "parkermrr/cva6-microcheck": 4,
+      "keipon-vlsi/cva6-kawano": 4,
+      "xvhaocheng/cva6_xv": 4,
+      "artecs-group/PERCIVAL": 4,
+      "pulp-platform/register_interface": 4,
+      "Mani-0441/axi": 3,
+      "kggdddd/axi": 3,
+      "Kiyanadxd/AXI4_for_RISCV_CPU": 3,
+      "colluca/core_ips": 3,
+      "albertc9/iDMA": 3,
+      "colluca/reqrsp_interface": 3,
+      "pulp-platform/iDMA": 3,
+      "colluca/pyflexfloat": 3,
+      "pulp-platform/PeakRDL-rawheader": 3,
+      "colluca/hd-bitfunnel-gpu": 2,
+      "dmenini/gpu-inverted-index-search": 2,
+      "DynamisElettronica2018/SW": 2,
+      "Thelittleelon/JTAG-Debug-Module-for-RISC-V-SoC": 2,
+      "Mani-0441/riscv-dbg": 2,
+      "buhraian/ariane": 2,
+      "pulp-platform/riscv-dbg": 2,
+      "alexandremoriceau/cva6": 2,
+      "GrizzlT/verilator": 2,
+      "pulp-platform/cluster_icache": 2,
+      "pulp-platform/cheshire": 2,
+      "Mani-0441/iDMA": 2,
+      "riscv/riscv-opcodes": 2,
+      "CRISP-REPO/verilator": 2,
+      "panther03/parendi-gpu-exp": 2,
+      "will-keen/verilator": 2,
+      "synanki/verilator": 2,
+      "pulp-platform/banshee": 1,
+      "Erenkriger/Cheshire_FIR": 1,
+      "pulp-platform/serial_link": 1,
+      "celikdo/soc-cheshire-nvdla": 1,
+      "sou1118/typdiff": 1,
+      "Fred78290/nct6687d": 1,
+      "xarge-labs/FlooNoC": 1,
+      "saipavanace/FlooNoC-MRS-Experiment": 1,
+      "zarubaf/tsunami": 1,
+      "colluca/pysynthutils": 1,
+      "pulp-platform/tech_cells_generic": 1,
+      "dertester/m920s-nct6687-fan-control-lenovo": 1,
+      "pulp-platform/scm": 1,
+      "pulp-platform/FlooNoC": 1,
+      "Ravidigicomm/FlooNOC_ravi": 1,
+      "Erenkriger/Cheshire_ARA": 1
+    }
+  },
+  "prs": {
+    "total": 249,
+    "by_repo": {
+      "pulp-platform/snitch_cluster": 89,
+      "pulp-platform/common_cells": 41,
+      "pulp-platform/snitch": 26,
+      "colluca/schnizo": 11,
+      "colluca/pymakeutils": 9,
+      "pulp-platform/occamy": 8,
+      "pulp-platform/bender": 7,
+      "pulp-platform/picobello": 7,
+      "pulp-platform/axi": 6,
+      "openhwgroup/cva6": 6,
+      "pulp-platform/gwaihir": 5,
+      "verilator/verilator": 5,
+      "pulp-platform/pulp-actions": 4,
+      "pulp-platform/register_interface": 3,
+      "riscv/riscv-opcodes": 2,
+      "pulp-platform/cheshire": 2,
+      "pulp-platform/cluster_icache": 2,
+      "pulp-platform/iDMA": 2,
+      "pulp-platform/riscv-dbg": 2,
+      "pulp-platform/core_ips": 1,
+      "colluca/make-prerequisites-changed": 1,
+      "zarubaf/tsunami": 1,
+      "pulp-platform/tech_cells_generic": 1,
+      "pulp-platform/serial_link": 1,
+      "sou1118/typdiff": 1,
+      "pulp-platform/scm": 1,
+      "pulp-platform/PeakRDL-rawheader": 1,
+      "pulp-platform/FlooNoC": 1,
+      "Fred78290/nct6687d": 1,
+      "colluca/wordle": 1,
+      "colluca/pyflexfloat": 1
+    }
+  }
+}

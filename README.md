@@ -37,7 +37,7 @@ clickable.
 - `third_party/brilliant-cv/` — git submodule, the forked template package
 - `scripts/github_contributions.py` — fetches open-source contribution stats
   from the GitHub API into `src/profile_en/open_source_stats.json`
-  (generated, not tracked)
+  (generated, but tracked, so builds don't need the GitHub API)
 - `pyproject.toml`, `uv.lock` — Python dependencies of the scripts, managed
   with [uv](https://docs.astral.sh/uv/)
 - `build/` — compiled PDFs (generated, not tracked)
@@ -57,13 +57,17 @@ git clone --recurse-submodules <this-repo>
 
 Build the CV:
 ```bash
-export GITHUB_TOKEN=ghp_xxx  # needed the first time, to fetch the GitHub stats
 make
 ```
 
-The GitHub stats are fetched only when
-`src/profile_en/open_source_stats.json` is missing. To refresh them, delete
-that file and run `make stats` (or `make`).
+The GitHub stats are committed in `src/profile_en/open_source_stats.json`, so
+building doesn't touch the GitHub API. To refresh them, delete that file, run
+`make stats` with `GITHUB_TOKEN` set, and commit the result:
+```bash
+export GITHUB_TOKEN=ghp_xxx
+rm src/profile_en/open_source_stats.json
+make stats
+```
 
 Build the HTML version (`build/cv.html`, unstyled; the website styles it):
 ```bash

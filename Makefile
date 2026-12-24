@@ -23,9 +23,9 @@ submodules:
 	@[ -e "$(VENDOR_DIR)/src/lib.typ" ] || git submodule update --init "$(VENDOR_DIR)"
 
 # Convenience alias to (re)generate the open-source contribution stats
-# without building the whole CV. Delete $(STATS_JSON) (or run `make clean`)
-# to force a refresh — this is a file target, so it's cached otherwise
-# since regenerating it hits the GitHub API in full-history mode, which is
+# without building the whole CV. $(STATS_JSON) is committed, so builds never
+# regenerate it: to refresh it, delete it, run `make stats` and commit the
+# result. Regenerating hits the GitHub API in full-history mode, which is
 # slow and needs GITHUB_TOKEN set.
 stats: $(STATS_JSON)
 

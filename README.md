@@ -34,6 +34,10 @@ clickable.
     font) and [Source Sans 3](https://github.com/adobe-fonts/source-sans)
     3.052R (body font): static Light, Regular, Medium and Bold weights with
     their italics, under the SIL Open Font License 1.1 (`*-OFL.txt`)
+  - [Carlito](https://github.com/googlefonts/carlito) Regular 1.104, for text
+    in SVG figures, under the same license. Browsers can't use it from here:
+    an SVG with text also needs its font embedded (see
+    `fig/logos/large/synthara.svg`)
 - `third_party/brilliant-cv/` — git submodule, the forked template package
 - `scripts/github_contributions.py` — fetches open-source contribution stats
   from the GitHub API into `src/profile_en/open_source_stats.json`
